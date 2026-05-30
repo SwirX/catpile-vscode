@@ -1,0 +1,187 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CatLang",
+  "scopeName": "source.catlang",
+  "fileTypes": ["cat"],
+  "patterns": [
+    { "include": "#comment_hash" },
+    { "include": "#comment_line" },
+    { "include": "#script_directive" },
+    { "include": "#event_def" },
+    { "include": "#function_def" },
+    { "include": "#control_flow" },
+    { "include": "#scope_keyword" },
+    { "include": "#action_call" },
+    { "include": "#assignment" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#variable_ref" },
+    { "include": "#scope_var" },
+    { "include": "#dotted_path" },
+    { "include": "#operator" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+
+    "comment_hash": {
+      "name": "comment.line.number-sign.catlang",
+      "match": "#.*$"
+    },
+
+    "comment_line": {
+      "name": "comment.line.double-slash.catlang",
+      "match": "//.*$"
+    },
+
+    "script_directive": {
+      "match": "^(script)\\s+(\"[^\"]*\"|[A-Za-z_][A-Za-z0-9_]*)\\s*(:)?",
+      "captures": {
+        "1": { "name": "keyword.other.script.catlang" },
+        "2": { "name": "entity.name.section.script.catlang" },
+        "3": { "name": "punctuation.separator.colon.catlang" }
+      }
+    },
+
+    "event_def": {
+      "match": "^\\s*(on)\\s+(loaded|pressed|right_clicked|mouse_enter|mouse_leave|mouse_down|mouse_up|key_pressed|changed|donation|input_submit|msg_received|crosssite_msg|func_def|LOADED|PRESSED|RIGHT_CLICKED|MOUSE_ENTER|MOUSE_LEAVE|MOUSE_DOWN|MOUSE_UP|KEY_PRESSED|CHANGED|DONATION|INPUT_SUBMIT|MSG_RECEIVED|CROSSSITE_MSG|FUNC_DEF)(?=\\s*[:(])",
+      "captures": {
+        "1": { "name": "keyword.control.event.catlang" },
+        "2": { "name": "entity.name.function.event.catlang" }
+      }
+    },
+
+    "function_def": {
+      "match": "^\\s*(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": { "name": "keyword.other.fn.catlang" },
+        "2": { "name": "entity.name.function.catlang" }
+      }
+    },
+
+    "control_flow": {
+      "patterns": [
+        {
+          "match": "\\b(if|else|repeat_forever|repeat|foreach|break|return)\\b",
+          "name": "keyword.control.catlang"
+        }
+      ]
+    },
+
+    "scope_keyword": {
+      "match": "\\b(global|local|obj)(?=\\s+[A-Za-z_])",
+      "name": "storage.modifier.scope.catlang"
+    },
+
+    "action_call": {
+      "patterns": [
+        {
+          "comment": "Canonical uppercase action names followed by ( or end of line",
+          "match": "\\b(AUDIO_PAUSE|AUDIO_PLAY_LOOP|AUDIO_PLAY|AUDIO_RESUME|AUDIO_SET_SPEED|AUDIO_SET_VOL|AUDIO_STOP_ALL|AUDIO_STOP|AVAR_GET|AVAR_SET|BREAK|COLOR_HEX_TO_HSV|COLOR_HEX_TO_RGB|COLOR_HSV_TO_HEX|COLOR_LERP|COLOR_RGB_TO_HEX|COMMENT|COOKIE_DEL|COOKIE_GET|COOKIE_INC|COOKIE_SET|ELSE|END|ERROR|FUNC_RUN_BG|FUNC_RUN_PROTECTED|FUNC_RUN|HIER_FIND_ANCESTOR|HIER_FIND_CHILD|HIER_FIND_DESCENDANT|HIER_GET_CHILDREN|HIER_GET_DESCENDANTS|HIER_GET_PARENT|HIER_PARENT|IF_AND|IF_CONTAINS|IF_DARK_THEME|IF_EQ|IF_EXISTS|IF_GTE|IF_GT|IF_IS_ANCESTOR|IF_IS_CHILD|IF_IS_DESCENDANT|IF_KEY_DOWN|IF_LTE|IF_LT|IF_MOUSE_LEFT|IF_MOUSE_MIDDLE|IF_MOUSE_RIGHT|IF_NEQ|IF_NOR|IF_NOT_CONTAINS|IF_NOT_EXISTS|IF_OR|IF_XOR|INPUT_GET_CURSOR|INPUT_GET_TEXT|INPUT_GET_VIEWPORT|LOG|LOOK_DELETE|LOOK_DUPLICATE|LOOK_GET_ASSET_INFO|LOOK_GET_AT_POS|LOOK_GET_PROP|LOOK_HIDE|LOOK_SET_AVATAR|LOOK_SET_IMG|LOOK_SET_PROP|LOOK_SET_TEXT|LOOK_SHOW|LOOK_TWEEN|MATH_RUN|NAV_GET_QUERY|NAV_GET_URL|NAV_REDIRECT|NET_BROADCAST_CROSSSITE|NET_BROADCAST_PAGE|NET_BROADCAST_SITE|REPEAT_FOREVER|REPEAT|RETURN|STR_CONCAT|STR_LEN|STR_LOWER|STR_REPLACE|STR_SPLIT|STR_SUB|STR_UPPER|TABLE_CREATE|TABLE_DEL|TABLE_GET|TABLE_INSERT|TABLE_ITER|TABLE_JOIN|TABLE_LEN|TABLE_REMOVE|TABLE_SET_OBJ|TABLE_SET|TIME_FORMAT_NOW|TIME_FORMAT_UNIX|TIME_GET_SERVER_UNIX|TIME_GET_TICK|TIME_GET_TIMEZONE|TIME_GET_UNIX|USER_GET_DISPLAY|USER_GET_ID|USER_GET_NAME|VAR_CEIL|VAR_DEC|VAR_DEL|VAR_DIV|VAR_FLOOR|VAR_INC|VAR_MOD|VAR_MUL|VAR_POW|VAR_RANDOM|VAR_ROUND|VAR_SET|WAIT|WARN)\\b",
+          "name": "support.function.action.canonical.catlang"
+        },
+        {
+          "comment": "Lowercase action aliases followed by (",
+          "match": "\\b(audio_pause|audio_play_loop|audio_play|audio_resume|audio_set_speed|audio_set_vol|audio_stop_all|audio_stop|avar_get|avar_set|broadcast|ceil|color_hex_to_hsv|color_hex_to_rgb|color_hsv_to_hex|color_lerp|color_rgb_to_hex|contains|cookie_del|cookie_get|cookie_inc|cookie_set|create_table|dec|delete_entry|div|eq|error|exists|floor|foreach_table|func_run_bg|func_run_protected|func_run|get_entry|getcookie|getcursor|getdisplayname|getentry|getprop|getqueryparam|geturl|getuserid|getusername|getviewport|gt|gte|hide|hier_find_ancestor|hier_find_child|hier_find_descendant|hier_get_children|hier_get_descendants|hier_get_parent|hier_parent|if_and|if_contains|if_dark_theme|if_eq|if_exists|if_gte|if_gt|if_is_ancestor|if_is_child|if_is_descendant|if_key_down|if_lte|if_lt|if_mouse_left|if_mouse_middle|if_mouse_right|if_neq|if_nor|if_not_contains|if_not_exists|if_or|if_xor|inc|input_get_cursor|input_get_text|input_get_viewport|log|look_delete|look_duplicate|look_get_asset_info|look_get_at_pos|look_get_prop|look_hide|look_set_avatar|look_set_img|look_set_prop|look_set_text|look_show|look_tween|lt|lte|math_run|mod|mul|nav_get_query|nav_get_url|nav_redirect|neq|net_broadcast_crosssite|net_broadcast_page|net_broadcast_site|nor|not_contains|not_exists|or|pause|play|pow|random|redirect|resume|round|run_function|run|set_entry|set|setprop|settext|show|stop|str_concat|str_len|str_lower|str_replace|str_split|str_sub|str_upper|table_create|table_del|table_get|table_insert|table_iter|table_join|table_len|table_remove|table_set_obj|table_set|time_format_now|time_format_unix|time_get_server_unix|time_get_tick|time_get_timezone|time_get_unix|user_get_display|user_get_id|user_get_name|var_ceil|var_dec|var_del|var_div|var_floor|var_inc|var_mod|var_mul|var_pow|var_random|var_round|var_set|wait|warn|xor)(?=\\s*\\()",
+          "name": "support.function.action.catlang"
+        }
+      ]
+    },
+
+    "assignment": {
+      "comment": "scope_prefixed_var = value or plain_var = value",
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(=)(?!=)",
+      "captures": {
+        "1": { "name": "variable.other.assignment.catlang" },
+        "2": { "name": "keyword.operator.assignment.catlang" }
+      }
+    },
+
+    "string": {
+      "name": "string.quoted.double.catlang",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.catlang",
+          "match": "\\\\."
+        },
+        {
+          "name": "variable.other.interpolated.catlang",
+          "match": "\\{[a-zA-Z_][a-zA-Z0-9_]*\\}"
+        }
+      ]
+    },
+
+    "number": {
+      "name": "constant.numeric.catlang",
+      "match": "-?\\b\\d+(\\.\\d+)?\\b"
+    },
+
+    "variable_ref": {
+      "comment": "Standalone {varname} outside strings",
+      "match": "\\{([a-zA-Z_][a-zA-Z0-9_]*)\\}",
+      "captures": {
+        "0": { "name": "variable.other.reference.catlang" },
+        "1": { "name": "variable.other.reference.inner.catlang" }
+      }
+    },
+
+    "scope_var": {
+      "comment": "Scope-prefixed variables: l_name, g_name, o_name",
+      "patterns": [
+        {
+          "match": "\\b(l)(_)([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "storage.modifier.scope.local.catlang" },
+            "2": { "name": "punctuation.separator.catlang" },
+            "3": { "name": "variable.other.local.catlang" }
+          }
+        },
+        {
+          "match": "\\b(g)(_)([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "storage.modifier.scope.global.catlang" },
+            "2": { "name": "punctuation.separator.catlang" },
+            "3": { "name": "variable.other.global.catlang" }
+          }
+        },
+        {
+          "match": "\\b(o)(_)([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "storage.modifier.scope.obj.catlang" },
+            "2": { "name": "punctuation.separator.catlang" },
+            "3": { "name": "variable.other.obj.catlang" }
+          }
+        }
+      ]
+    },
+
+    "dotted_path": {
+      "comment": "page.element.sub UI path references",
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(\\.[a-zA-Z_][a-zA-Z0-9_]*){1,}\\b",
+      "name": "entity.name.tag.path.catlang"
+    },
+
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.catlang",
+          "match": "(==|!=|>=|<=|>|<)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.catlang",
+          "match": "[+\\-*/%^]"
+        }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.separator.comma.catlang",    "match": "," },
+        { "name": "punctuation.separator.colon.catlang",    "match": ":" },
+        { "name": "punctuation.separator.semicolon.catlang","match": ";" },
+        { "name": "punctuation.definition.bracket.catlang", "match": "[()\\[\\]{}]" }
+      ]
+    }
+  }
+}

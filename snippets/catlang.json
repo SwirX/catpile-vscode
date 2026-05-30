@@ -1,0 +1,235 @@
+{
+  "Hello World": {
+    "prefix": "hello",
+    "body": [
+      "on loaded:",
+      "\tlog(\"Hello World!\")"
+    ],
+    "description": "Basic on loaded event with a log call"
+  },
+  "Function Definition": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:params}):",
+      "\t$0"
+    ],
+    "description": "Define a new function"
+  },
+  "Script Block": {
+    "prefix": "script",
+    "body": [
+      "script \"${1:name}\":",
+      "\t$3",
+      "",
+      "\ton ${2:loaded}:",
+      "\t\t$0"
+    ],
+    "description": "Define a multi-script block with event handler"
+  },
+  "If Condition": {
+    "prefix": "if",
+    "body": [
+      "if ${1:eq(a, b)}:",
+      "\t$0"
+    ],
+    "description": "If condition"
+  },
+  "If / Else": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:eq(a, b)}:",
+      "\t$2",
+      "else:",
+      "\t$0"
+    ],
+    "description": "If with else branch"
+  },
+  "Repeat Loop": {
+    "prefix": "repeat",
+    "body": [
+      "repeat(${1:count}):",
+      "\t$0"
+    ],
+    "description": "Repeat a block N times"
+  },
+  "Repeat Forever": {
+    "prefix": "repeat_forever",
+    "body": [
+      "repeat_forever:",
+      "\t$0"
+    ],
+    "description": "Infinite loop until break"
+  },
+  "Foreach Loop": {
+    "prefix": "foreach",
+    "body": [
+      "foreach(${1:table}):",
+      "\tlog(\"{l_index}: {l_value}\")",
+      "\t$0"
+    ],
+    "description": "Iterate over a table (l_index, l_value)"
+  },
+  "Break from Loop": {
+    "prefix": "break",
+    "body": ["break"],
+    "description": "Exit the current loop"
+  },
+  "Return from Function": {
+    "prefix": "return",
+    "body": ["return ${1:value}"],
+    "description": "Return a value from a function"
+  },
+  "on loaded": {
+    "prefix": "on_loaded",
+    "body": [
+      "on loaded:",
+      "\t$0"
+    ],
+    "description": "Page or script loads"
+  },
+  "on pressed": {
+    "prefix": "on_pressed",
+    "body": [
+      "on pressed(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Element is clicked"
+  },
+  "on key_pressed": {
+    "prefix": "on_key_pressed",
+    "body": [
+      "on key_pressed(${1:key}):",
+      "\t$0"
+    ],
+    "description": "Key is pressed"
+  },
+  "on mouse_enter": {
+    "prefix": "on_mouse_enter",
+    "body": [
+      "on mouse_enter(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Mouse enters element"
+  },
+  "on mouse_leave": {
+    "prefix": "on_mouse_leave",
+    "body": [
+      "on mouse_leave(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Mouse leaves element"
+  },
+  "on changed": {
+    "prefix": "on_changed",
+    "body": [
+      "on changed(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Element value changes"
+  },
+  "on mouse_down": {
+    "prefix": "on_mouse_down",
+    "body": [
+      "on mouse_down(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Mouse pressed on element"
+  },
+  "on mouse_up": {
+    "prefix": "on_mouse_up",
+    "body": [
+      "on mouse_up(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Mouse released on element"
+  },
+  "on right_click": {
+    "prefix": "on_right_click",
+    "body": [
+      "on right_click(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Element is right-clicked"
+  },
+  "on donation": {
+    "prefix": "on_donation",
+    "body": [
+      "on donation(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Gamepass/product bought"
+  },
+  "on submit": {
+    "prefix": "on_submit",
+    "body": [
+      "on submit(${1:target}):",
+      "\t$0"
+    ],
+    "description": "Input form submitted"
+  },
+  "on message": {
+    "prefix": "on_message",
+    "body": [
+      "on message:",
+      "\t$0"
+    ],
+    "description": "Broadcast message received"
+  },
+  "on crosssite_message": {
+    "prefix": "on_crosssite",
+    "body": [
+      "on crosssite_message:",
+      "\t$0"
+    ],
+    "description": "Cross-site message received"
+  },
+  "Page Initialization Pattern": {
+    "prefix": "init",
+    "body": [
+      "on loaded:",
+      "\tDATA_LOADED = 0",
+      "\tlog(\"Initializing...\")",
+      "\tWIDTH, HEIGHT = input_get_viewport()",
+      "\tfunc_run(\"InitializeSizes\")",
+      "\tfunc_run(\"PrecomputeValues\")",
+      "\tlog(\"Loading User Preferences\")",
+      "\tfunc_run(\"LoadThemes\")",
+      "\tlog(\"Preloading Decals\")",
+      "\tfunc_run(\"PreloadImages\")",
+      "\tlog(\"Loading Initial Application State\")",
+      "\tfunc_run(\"SetupUI\")",
+      "\tDATA_LOADED = 1",
+      "\tlog(\"All Data Have Been Loaded\")"
+    ],
+    "description": "Full page initialization with viewport, prefs, and UI setup"
+  },
+  "Wait Until Loaded Pattern": {
+    "prefix": "wait_loaded",
+    "body": [
+      "on loaded:",
+      "\trepeat_forever:",
+      "\t\twait(.1)",
+      "\t\tif eq(DATA_LOADED, 1):",
+      "\t\t\tbreak",
+      "\tlog(\"Proceeding - data ready\")",
+      "\t$0"
+    ],
+    "description": "Polling loop that blocks until DATA_LOADED is set"
+  },
+  "Dict Literal": {
+    "prefix": "dict",
+    "body": [
+      "${1:name} = {",
+      "\t\"${2:key}\": ${3:value}",
+      "}"
+    ],
+    "description": "Inline dictionary literal"
+  },
+  "Multi-Return Assignment": {
+    "prefix": "multi",
+    "body": [
+      "${1:out1}, ${2:out2} = ${3:action}(${4:args})"
+    ],
+    "description": "Capture multiple return values from an action"
+  }
+}

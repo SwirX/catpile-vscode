@@ -1,0 +1,5 @@
+node_modules/
+.vscode/settings.json
+.vscode/launch.json
+*.vsix
+builds/

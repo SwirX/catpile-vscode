@@ -1,0 +1,102 @@
+{
+  "name": "catpile",
+  "displayName": "Catpile - CatLang",
+  "description": "Syntax highlighting, LSP diagnostics, completions, and symbols for the Catpile DSL (.cat files)",
+  "version": "1.1.1",
+  "publisher": "swirx",
+  "icon": "icon.png",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SwirX/catpile-vscode.git"
+  },
+  "homepage": "https://github.com/SwirX/catpile-vscode",
+  "bugs": {
+    "url": "https://github.com/SwirX/catpile-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Snippets", "Linters"],
+  "activationEvents": [],
+  "main": "./client/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "catlang",
+        "aliases": ["CatLang", "catlang", "cat"],
+        "extensions": [".cat"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/cat-light.svg",
+          "dark": "./icons/cat-dark.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "catlang",
+        "scopeName": "source.catlang",
+        "path": "./syntaxes/catlang.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "catlang",
+        "path": "./snippets/catlang.json"
+      }
+    ],
+    "configuration": {
+      "title": "Catpile",
+      "properties": {
+        "catpile.taste": {
+          "type": "string",
+          "enum": ["indent", "bracket"],
+          "default": "indent",
+          "description": "Syntax taste to use for validation. 'indent' = Pythonic, 'bracket' = JS-style { }."
+        },
+        "catpile.defaultScope": {
+          "type": "string",
+          "enum": ["local", "global", "obj"],
+          "default": "local",
+          "description": "Default variable scope when no explicit scope prefix is given."
+        },
+        "catpile.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Path to the Python interpreter that has catpile installed."
+        },
+        "catpile.lspLogLevel": {
+          "type": "string",
+          "enum": ["off", "error", "warn", "info", "debug"],
+          "default": "warn",
+          "description": "Log level for the Catpile LSP server output channel."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "catpile.restartServer",
+        "title": "Catpile: Restart Language Server"
+      },
+      {
+        "command": "catpile.showOutputChannel",
+        "title": "Catpile: Show Server Output"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0"
+  },
+  "bundledDependencies": [
+    "vscode-languageclient"
+  ],
+  "scripts": {
+    "install-ext": "npm install",
+    "package": "npx @vscode/vsce package"
+  }
+}
